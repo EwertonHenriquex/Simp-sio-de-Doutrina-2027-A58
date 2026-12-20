@@ -1,0 +1,50 @@
+:root{--bg:#f5f5f1;--card:#fff;--ink:#1c1b22;--mut:#6a6874;--line:#dedcd4;--wine:#6b1f3a;--wine2:#f3e4ea;--ok:#2b7a4b;--okbg:#e2f1e8;--warn:#9a6414;--warnbg:#f8ecd4;--bad:#a33232;--badbg:#f7e1e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16151b;--card:#201f27;--ink:#efedf3;--mut:#a09eab;--line:#34323d;--wine:#e08aa8;--wine2:#3a2430;--ok:#6fcf97;--okbg:#1e3329;--warn:#e8b45a;--warnbg:#3a2f1a;--bad:#f08a8a;--badbg:#3a2224}}
+:root[data-theme="dark"]{--bg:#16151b;--card:#201f27;--ink:#efedf3;--mut:#a09eab;--line:#34323d;--wine:#e08aa8;--wine2:#3a2430;--ok:#6fcf97;--okbg:#1e3329;--warn:#e8b45a;--warnbg:#3a2f1a;--bad:#f08a8a;--badbg:#3a2224}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
+h1{font:700 28px/1.1 Fraunces,Georgia,serif;margin:0 0 4px;color:var(--wine)}
+.sub{color:var(--mut);margin:0 0 16px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.box b{display:block;font:700 22px Fraunces,Georgia,serif}.box span{color:var(--mut);font-size:13px}
+.sizes{color:var(--mut);font-size:13px;margin:0 0 14px}.sizes b{color:var(--ink)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tab{background:none;border:0;padding:9px 14px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tab.on{color:var(--wine);border-color:var(--wine);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.bar input[type=search]{flex:1;min-width:160px}
+.btn{background:var(--wine);color:var(--card);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:none;color:var(--wine);border:1px solid var(--wine)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.nm{font-weight:600}.cg{color:var(--mut);font-size:13px}
+.bd{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600}
+.bd.ok{background:var(--okbg);color:var(--ok)}.bd.warn{background:var(--warnbg);color:var(--warn)}.bd.bad{background:var(--badbg);color:var(--bad)}
+.fr{color:var(--mut);font-size:13px}
+.bd.sec{background:var(--wine2);color:var(--wine);margin-left:8px;font-size:11.5px;vertical-align:1px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--wine);cursor:pointer}
+a.wa{color:var(--ok);font-size:13px;text-decoration:none;font-weight:600}
+.alert{color:var(--bad);font-size:12px;display:block}
+.rehs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--wine);color:var(--card);border-color:var(--wine)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.pi{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer}
+.pi.on{border-color:var(--ok);background:var(--okbg)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:18px;width:min(380px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 12px;font:700 20px Fraunces,Georgia,serif}
+dialog label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+dialog input,dialog select{width:100%}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px}
