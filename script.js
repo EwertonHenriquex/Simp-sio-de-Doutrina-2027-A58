@@ -48,7 +48,7 @@ function rows(){
   +'<td>'+p.tam+'</td><td>'+badge(p)+'</td><td class="fr">'+freq(p)+'</td>'
   +'<td><select data-st="'+p.id+'">'+Object.keys(STN).map(function(k){return'<option value="'+k+'"'+(p.st===k?" selected":"")+'>'+STN[k]+'</option>'}).join("")+'</select></td>'
   +'<td><input type="checkbox" data-en="'+p.id+'"'+(p.ent?" checked":"")+' aria-label="Camisa entregue">'+warn+'</td>'
-  +'<td><button class="btn ghost sm" data-pg="'+p.id+'">Pagamento</button> <button class="btn ghost sm" data-sc="'+p.id+'">'+(p.sec?'Tirar tag':'Tag secretário')+'</button></td></tr>'}).join("")}
+  +'<td><button class="btn ghost sm" data-pg="'+p.id+'">Pagamento</button> <button class="btn ghost sm" data-ed="'+p.id+'">Editar</button> <button class="btn ghost sm" data-sc="'+p.id+'">'+(p.sec?'Tirar tag':'Tag secretário')+'</button> <button class="btn ghost sm del" data-del="'+p.id+'">Excluir</button></td></tr>'}).join("")}
 
 function rehearsals(){
  $("rehs").innerHTML=S.ens.map(function(e){var d=e.data.split("-");return'<button class="chip'+(e.id===S.sel?" on":"")+'" data-e="'+e.id+'">'+d[2]+"/"+d[1]+'</button>'}).join("")+'<button class="btn sm" id="newr">Novo ensaio</button>';
@@ -68,20 +68,28 @@ function delivered(){
  $("dbody").innerHTML='<p class="fr">'+l.length+' camisas entregues. Por congregação (entregues de confirmados e em dúvida):</p><div class="rehs">'+por+'</div>'+tb}
 function render(){summary();filters();rows();rehearsals();delivered()}
 function find(id){return S.people.filter(function(p){return p.id==id})[0]}
-var gid=null;
+var gid=null,eid=null;
+function pagList(){var p=find(gid);$("g_i").textContent=p.nome+" · pago "+brl(pago(p))+" de "+brl(PRECO);
+ $("g_l").innerHTML=p.pagos.length?p.pagos.map(function(x,i){return'<div class="pl"><span>'+fdata(x.d)+' · '+brl(x.v)+'</span><button class="btn ghost sm del" data-dp="'+i+'">Apagar</button></div>'}).join(""):'<p class="fr">Nenhum pagamento lançado.</p>'}
 
 document.addEventListener("click",function(ev){
  var t=ev.target;
  if(t.closest&&t.closest("[data-close]")){t.closest("dialog").close();return}
  var tab=t.closest(".tab");if(tab){document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b===tab)});$("vp").hidden=tab.dataset.t!=="p";$("ve").hidden=tab.dataset.t!=="e";$("vd").hidden=tab.dataset.t!=="d";return}
- if(t.id==="add"){["n_nome","n_cong","n_tel"].forEach(function(i){$(i).value=""});$("n_sec").checked=false;$("dp").showModal();return}
+ if(t.id==="add"){eid=null;$("p_t").textContent="Adicionar pessoa";["n_nome","n_cong","n_tel"].forEach(function(i){$(i).value=""});$("n_tam").value="M";$("n_sec").checked=false;$("dp").showModal();return}
+ var ed=t.closest("[data-ed]");if(ed){var q=find(ed.dataset.ed);eid=q.id;$("p_t").textContent="Editar pessoa";$("n_nome").value=q.nome;$("n_cong").value=q.cong;$("n_tel").value=q.tel;$("n_tam").value=q.tam;$("n_sec").checked=!!q.sec;$("dp").showModal();return}
  if(t.id==="n_ok"){var n=$("n_nome").value.trim();if(!n){$("n_nome").focus();return}
-  S.people.push({id:Date.now(),nome:n,cong:$("n_cong").value.trim()||"Sem congregação",tel:$("n_tel").value.trim(),tam:$("n_tam").value,pagos:[],ent:false,st:"duv",sec:$("n_sec").checked});
+  var cg=$("n_cong").value.trim()||"Sem congregação";
+  if(eid){var q4=find(eid);q4.nome=n;q4.cong=cg;q4.tel=$("n_tel").value.trim();q4.tam=$("n_tam").value;q4.sec=$("n_sec").checked}
+  else S.people.push({id:Date.now(),nome:n,cong:cg,tel:$("n_tel").value.trim(),tam:$("n_tam").value,pagos:[],ent:false,st:"duv",sec:$("n_sec").checked});
   save();$("dp").close();render();return}
+ var dl=t.closest("[data-del]");if(dl){gid=dl.dataset.del;$("x_i").textContent=find(gid).nome;$("dx").showModal();return}
+ if(t.id==="x_ok"){S.people=S.people.filter(function(p){return p.id!=gid});S.ens.forEach(function(e){e.pres=e.pres.filter(function(i){return i!=gid})});save();$("dx").close();render();return}
  var sc=t.closest("[data-sc]");if(sc){var q3=find(sc.dataset.sc);q3.sec=!q3.sec;save();render();return}
  var un=t.closest("[data-un]");if(un){var q2=find(un.dataset.un);q2.ent=false;q2.entd="";save();render();return}
+ var dpp=t.closest("[data-dp]");if(dpp){find(gid).pagos.splice(+dpp.dataset.dp,1);save();pagList();$("g_v").value=Math.max(0,PRECO-pago(find(gid)));render();return}
  var pg=t.closest("[data-pg]");if(pg){gid=pg.dataset.pg;var p=find(gid);
-  $("g_i").textContent=p.nome+" · pago "+brl(pago(p))+" de "+brl(PRECO);
+  pagList();
   $("g_v").value=Math.max(0,PRECO-pago(p));$("g_d").value=new Date().toISOString().slice(0,10);$("dg").showModal();return}
  if(t.id==="g_ok"){var v=parseFloat($("g_v").value);if(!(v>0)){$("g_v").focus();return}
   find(gid).pagos.push({d:$("g_d").value,v:v});save();$("dg").close();render();return}

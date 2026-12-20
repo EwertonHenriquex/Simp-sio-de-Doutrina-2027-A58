@@ -48,3 +48,8 @@ dialog input,dialog select{width:100%}
 .act{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 .empty{padding:26px;text-align:center;color:var(--mut)}
 .note{font-size:12.5px;color:var(--mut);margin-top:14px}
+.btn.del{color:var(--bad);border-color:var(--bad)}
+.btn.danger{background:var(--bad)}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{min-width:240px}
+td:last-child .btn{margin:2px 4px 2px 0}

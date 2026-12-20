@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Tenores 2026/2027 – Controle de camisas</title>
+<title>Tenores 2026 – Controle de camisas</title>
 <meta name="claude:search" content="Protótipo de painel para controlar a lista de tenores de 2026: pagamentos das camisas, presença nos ensaios, status de participação e entrega das camisas. Tem aba de camisas entregues por congregação, resumo financeiro, contagem por tamanho, filtro por congregação e botão de WhatsApp. Os dados de exemplo são fictícios.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
   <p class="note">Protótipo com dados fictícios. Os dados ficam só neste navegador. Para usar de verdade com outros secretários, o próximo passo é ligar a um banco online com login.</p>
 </div>
 
-<dialog id="dp"><h2>Adicionar pessoa</h2>
+<dialog id="dp"><h2 id="p_t">Adicionar pessoa</h2>
   <label>Nome</label><input id="n_nome">
   <label>Congregação</label><input id="n_cong" list="cgs">
   <datalist id="cgs"></datalist>
@@ -58,6 +58,7 @@
 
 <dialog id="dg"><h2 id="g_t">Registrar pagamento</h2>
   <p id="g_i" class="fr"></p>
+  <div id="g_l"></div>
   <label>Valor (R$)</label><input id="g_v" type="number" min="0" step="0.5">
   <label>Data</label><input id="g_d" type="date">
   <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="g_ok">Registrar</button></div>
@@ -66,6 +67,11 @@
 <dialog id="dr"><h2>Novo ensaio</h2>
   <label>Data do ensaio</label><input id="r_d" type="date">
   <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="r_ok">Criar</button></div>
+</dialog>
+
+<dialog id="dx"><h2>Excluir pessoa</h2>
+  <p>Excluir <b id="x_i"></b>? Os pagamentos e as presenças dessa pessoa também serão apagados.</p>
+  <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn danger" id="x_ok">Excluir</button></div>
 </dialog>
 
 <script src="script.js"></script>
