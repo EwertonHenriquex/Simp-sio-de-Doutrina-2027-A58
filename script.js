@@ -1,5 +1,5 @@
 var CONGS=["Alto do Progresso","Alto da Brasileira","Alto do Refúgio","Córrego da Areia","Avenida Josélia","Alto do Formoso","Alto do Reservatório","Córrego do Inácio","Alto Doutor Caeté","Córrego do Joaquim"];
-var KEY="tenores-dados-v1", PRECO=45;
+var KEY="tenores-dados-v1", PRECO=35;
 var seed={people:[],ens:[],sel:0};
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
