@@ -53,3 +53,40 @@ dialog input,dialog select{width:100%}
 .pl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 td:last-child{min-width:240px}
 td:last-child .btn{margin:2px 4px 2px 0}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.lg{max-width:340px;display:flex;flex-direction:column;gap:4px}
+.lg label{font-size:13px;color:var(--mut);margin-top:6px}
+.lg input{width:100%}
+#lg_m{color:var(--bad);min-height:1.3em;margin:6px 0}
+.errb{background:var(--badbg);color:var(--bad);padding:8px 12px;border-radius:8px;margin-bottom:10px}
+
+/* ---------- celular ---------- */
+@media (max-width:700px){
+ .wrap{padding:14px 10px 60px}
+ h1{font-size:24px}
+ .sum{grid-template-columns:1fr 1fr}
+ .box b{font-size:19px}
+ .tab{flex:1;padding:11px 4px;text-align:center}
+ .bar input[type=search],.bar select,.bar .btn{flex:1 1 100%}
+ input,select{font-size:16px}
+ .btn{padding:10px 14px}
+ .btn.sm{padding:8px 12px}
+ input[type=checkbox]{width:26px;height:26px}
+ /* lista de pessoas vira cartões */
+ #vp .tw{background:none;border:0;overflow:visible}
+ #vp table,#vp tbody,#vp tr,#vp td{display:block;width:100%;min-width:0}
+ #vp thead{display:none}
+ #vp tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:10px 12px}
+ #vp td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+ #vp td[data-l]::before{content:attr(data-l);color:var(--mut);font-size:13px}
+ #vp td:first-child{display:block;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+ #vp td:last-child{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;padding-top:8px}
+ #vp td:last-child .btn{margin:0}
+ #vp td select{max-width:60%}
+ .plist{grid-template-columns:1fr}
+ .pl{padding:8px 0}
+ dialog{width:94vw;padding:16px}
+ .act .btn{flex:1}
+ .top .btn{flex:none}
+}

@@ -1,28 +1,44 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <title>Tenores 2026 – Controle de camisas</title>
-<meta name="claude:search" content="Protótipo de painel para controlar a lista de tenores de 2026: pagamentos das camisas, presença nos ensaios, status de participação e entrega das camisas. Tem aba de camisas entregues por congregação, resumo financeiro, contagem por tamanho, filtro por congregação e botão de WhatsApp. Os dados de exemplo são fictícios.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+<div id="app">
 <div class="wrap">
-  <h1>Tenores 2026</h1>
-  <p class="sub">Pagamentos, presença nos ensaios e entrega das camisas num só lugar.</p>
+
+  <div class="top">
+    <h1>Tenores 2026</h1>
+  </div>
+
+  <div class="errb" id="err" hidden></div>
+
+  <p class="sub">
+    Pagamentos, presença nos ensaios e entrega das camisas num só lugar.
+  </p>
+
   <div class="sum" id="sum"></div>
+
   <p class="sizes" id="sizes"></p>
+
   <div class="tabs">
     <button class="tab on" data-t="p">Pessoas</button>
     <button class="tab" data-t="e">Ensaios</button>
     <button class="tab" data-t="d">Entregues</button>
   </div>
+
   <section id="vp">
     <div class="bar">
       <input type="search" id="q" placeholder="Buscar por nome">
       <select id="fc"></select>
+
       <select id="fs">
         <option value="">Todos os pagamentos</option>
         <option value="dev">Devendo ou parcial</option>
@@ -30,50 +46,119 @@
         <option value="ent">Falta entregar</option>
         <option value="sec">Só secretários</option>
       </select>
+
       <button class="btn" id="add">Adicionar pessoa</button>
     </div>
-    <div class="tw"><table>
-      <thead><tr><th>Nome</th><th>Tam.</th><th>Pagamento</th><th>Presença</th><th>Situação</th><th>Entregue</th><th></th></tr></thead>
-      <tbody id="tb"></tbody>
-    </table></div>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Tam.</th>
+            <th>Pagamento</th>
+            <th>Presença</th>
+            <th>Situação</th>
+            <th>Entregue</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
   </section>
+
   <section id="ve" hidden>
     <div class="rehs" id="rehs"></div>
     <div id="rbody"></div>
   </section>
-  <section id="vd" hidden><div id="dbody"></div></section>
-  <p class="note">Protótipo com dados fictícios. Os dados ficam só neste navegador. Para usar de verdade com outros secretários, o próximo passo é ligar a um banco online com login.</p>
+
+  <section id="vd" hidden>
+    <div id="dbody"></div>
+  </section>
+
+</div>
 </div>
 
-<dialog id="dp"><h2 id="p_t">Adicionar pessoa</h2>
-  <label>Nome</label><input id="n_nome">
-  <label>Congregação</label><input id="n_cong" list="cgs">
+<dialog id="dp">
+  <h2 id="p_t">Adicionar pessoa</h2>
+
+  <label>Nome</label>
+  <input id="n_nome">
+
+  <label>Congregação</label>
+  <input id="n_cong" list="cgs">
   <datalist id="cgs"></datalist>
-  <label>Telefone</label><input id="n_tel" placeholder="(81) 9...">
+
+  <label>Telefone</label>
+  <input id="n_tel" placeholder="(81) 9...">
+
   <label>Tamanho da camisa</label>
-  <select id="n_tam"><option>P</option><option selected>M</option><option>G</option><option>GG</option><option>XG</option></select>
-  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="n_sec" style="width:20px;height:20px"> É secretário de voz</label>
-  <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="n_ok">Salvar</button></div>
+  <select id="n_tam">
+    <option>P</option>
+    <option selected>M</option>
+    <option>G</option>
+    <option>GG</option>
+    <option>XG</option>
+  </select>
+
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)">
+    <input type="checkbox" id="n_sec" style="width:20px;height:20px">
+    É secretário de voz
+  </label>
+
+  <div class="act">
+    <button class="btn ghost" data-close>Cancelar</button>
+    <button class="btn" id="n_ok">Salvar</button>
+  </div>
 </dialog>
 
-<dialog id="dg"><h2 id="g_t">Registrar pagamento</h2>
+<dialog id="dg">
+  <h2 id="g_t">Registrar pagamento</h2>
+
   <p id="g_i" class="fr"></p>
   <div id="g_l"></div>
-  <label>Valor (R$)</label><input id="g_v" type="number" min="0" step="0.5">
-  <label>Data</label><input id="g_d" type="date">
-  <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="g_ok">Registrar</button></div>
+
+  <label>Valor (R$)</label>
+  <input id="g_v" type="number" min="0" step="0.5">
+
+  <label>Data</label>
+  <input id="g_d" type="date">
+
+  <div class="act">
+    <button class="btn ghost" data-close>Cancelar</button>
+    <button class="btn" id="g_ok">Registrar</button>
+  </div>
 </dialog>
 
-<dialog id="dr"><h2>Novo ensaio</h2>
-  <label>Data do ensaio</label><input id="r_d" type="date">
-  <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="r_ok">Criar</button></div>
+<dialog id="dr">
+  <h2>Novo ensaio</h2>
+
+  <label>Data do ensaio</label>
+  <input id="r_d" type="date">
+
+  <div class="act">
+    <button class="btn ghost" data-close>Cancelar</button>
+    <button class="btn" id="r_ok">Criar</button>
+  </div>
 </dialog>
 
-<dialog id="dx"><h2>Excluir pessoa</h2>
-  <p>Excluir <b id="x_i"></b>? Os pagamentos e as presenças dessa pessoa também serão apagados.</p>
-  <div class="act"><button class="btn ghost" data-close>Cancelar</button><button class="btn danger" id="x_ok">Excluir</button></div>
+<dialog id="dx">
+  <h2>Excluir pessoa</h2>
+
+  <p>
+    Excluir <b id="x_i"></b>?
+    Os pagamentos e as presenças dessa pessoa também serão apagados.
+  </p>
+
+  <div class="act">
+    <button class="btn ghost" data-close>Cancelar</button>
+    <button class="btn danger" id="x_ok">Excluir</button>
+  </div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
+
 </body>
 </html>
