@@ -119,7 +119,7 @@ function summary() {
     });
 
     $("sizes").innerHTML = "Camisas para pedir: " +
-        ["P", "M", "G", "GG", "XG"]
+        ["PP", "P", "M", "G", "GG", "EG"]
         .filter(function(k) {
             return t[k];
         })
