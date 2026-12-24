@@ -2,7 +2,7 @@
 var SUPABASE_URL = "https://cvvvifszuiebdvlawcsh.supabase.co";
 var SUPABASE_KEY = "sb_publishable_u5D_iR28rDHVUxzsayBaIg_HXUBGofO";
 
-var PRECO = 35;
+var PRECO = 32;
 
 var CONGS = [
     "Alto do Progresso",
